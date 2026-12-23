@@ -170,6 +170,7 @@ def home(request: Request, lang: str = "es"):
     return f"""
     <html>
     <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Gains on Pause</title>
       <style>
         body {{ font-family: system-ui, sans-serif; max-width: 680px; margin: 4rem auto; padding: 0 1rem; background: #0f1115; color: #f1f5f9; text-align: center; }}
@@ -179,7 +180,6 @@ def home(request: Request, lang: str = "es"):
         a.btn {{ display: inline-block; margin-top: 1.5rem; padding: 0.85rem 1.6rem; background: #3b82f6; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; }}
         .privacy {{ margin-top: 2rem; font-size: 0.82rem; color: #64748b; }}
       </style>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
       <div class="lang-bar">
@@ -406,7 +406,7 @@ def dashboard(request: Request, weeks: int = 8, level: str = "normal", tab: str 
     return f"""
     <html>
     <head>
-      <viewport name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Gains on Pause — {html.escape(username)}</title>
       <style>
         body {{ font-family: system-ui, sans-serif; max-width: 740px; margin: 2.5rem auto; padding: 0 1rem 3rem; background: #0f1115; color: #f1f5f9; }}
