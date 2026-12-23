@@ -179,6 +179,7 @@ def home(request: Request, lang: str = "es"):
         a.btn {{ display: inline-block; margin-top: 1.5rem; padding: 0.85rem 1.6rem; background: #3b82f6; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; }}
         .privacy {{ margin-top: 2rem; font-size: 0.82rem; color: #64748b; }}
       </style>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
       <div class="lang-bar">
@@ -405,6 +406,7 @@ def dashboard(request: Request, weeks: int = 8, level: str = "normal", tab: str 
     return f"""
     <html>
     <head>
+      <viewport name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Gains on Pause — {html.escape(username)}</title>
       <style>
         body {{ font-family: system-ui, sans-serif; max-width: 740px; margin: 2.5rem auto; padding: 0 1rem 3rem; background: #0f1115; color: #f1f5f9; }}
@@ -438,6 +440,18 @@ def dashboard(request: Request, weeks: int = 8, level: str = "normal", tab: str 
         .chip {{ background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.82rem; cursor: pointer; }}
         .hidden {{ display: none; }}
         a {{ color: #60a5fa; text-decoration: none; font-size: 0.85rem; }}
+        * {{ box-sizing: border-box; }}
+        @media (max-width: 600px) {{
+            body {{ margin: 1.25rem auto; padding: 0 0.85rem 2.5rem; }}
+            .top {{ flex-direction: column; align-items: flex-start; gap: 0.6rem; }}
+            .top h1 {{ margin: 0; font-size: 1.6rem; }}
+            .top-actions {{ flex-wrap: wrap; width: 100%; justify-content: flex-start; }}
+            .controls {{ flex-direction: column; align-items: flex-start; }}
+            .card {{ padding: 0.9rem 1rem; }}
+            .card-head {{ flex-direction: column; gap: 0.5rem; }}
+            .card-actions {{ width: 100%; justify-content: flex-end; }}
+        }}
+
       </style>
     </head>
     <body>
