@@ -543,7 +543,47 @@ def dashboard(request: Request, weeks: int = 8, level: str = "normal", tab: str 
     </body>
     </html>
     """
+@app.get("/privacy", response_class=HTMLResponse)
+def privacy():
+    return """
+    <html>
+    <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Privacy Policy — Gains on Pause</title>
+      <style>
+        body { font-family: system-ui, sans-serif; max-width: 680px; margin: 2.5rem auto; padding: 0 1rem 3rem; background: #0f1115; color: #f1f5f9; line-height: 1.6; }
+        h1, h2 { margin-top: 1.5rem; }
+        p, li { color: #cbd5e1; }
+        a { color: #60a5fa; text-decoration: none; }
+      </style>
+    </head>
+    <body>
+      <h1>Privacy Policy — Gains on Pause</h1>
+      <p><em>Last updated: December 2026</em></p>
 
+      <h2>What data we access</h2>
+      <p>Gains on Pause connects to your Hevy account using read-only OAuth 2.0. It reads your <strong>username</strong> and your recent <strong>workouts</strong> (dates, exercise titles, and set weights/reps) strictly to detect stalled lifts, abandoned exercises, and generate optional roasts. We never create, edit, or delete data in your Hevy account.</p>
+
+      <h2>What we store</h2>
+      <ul>
+        <li><strong>Workout history:</strong> Processed in memory only (cached for up to 3 minutes so filter changes feel instant). Workouts are never written to disk or a database.</li>
+        <li><strong>Session tokens:</strong> Your username and temporary OAuth tokens (access and refresh tokens) are stored in SQLite solely to keep you logged in.</li>
+        <li><strong>Hidden exercises:</strong> If you click "Hide" on an exercise, its title is stored alongside your username so it stays hidden on future visits.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>We use only essential HTTP-only cookies to verify the OAuth login flow (<code>state</code>) and maintain your session (<code>session_id</code>). We do not use tracking, analytics, or advertising cookies.</p>
+
+      <h2>Third-party sharing</h2>
+      <p>We do not sell, rent, or share your data with any third parties.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Clicking <strong>Log out</strong> deletes your active session tokens immediately. You can also revoke access at any time from your Hevy account settings.</p>
+
+      <p style="margin-top: 2rem;"><a href="/">← Back to Gains on Pause</a></p>
+    </body>
+    </html>
+    """
 
 @app.get("/logout")
 def logout(request: Request):
